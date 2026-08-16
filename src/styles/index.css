@@ -1,0 +1,111 @@
+/*
+  Global stylesheet.
+  Holds the design-token system (CSS custom properties) that every
+  component's own .css file draws from, plus a lightweight reset.
+  Keeping tokens here means colors/spacing/radii are changed once,
+  in one place, instead of hunting through every component file.
+*/
+
+:root {
+  /* Color */
+  --color-bg: #f4f5f9;
+  --color-surface: #ffffff;
+  --color-ink: #14162b;
+  --color-ink-soft: #53567a;
+  --color-ink-faint: #8688a6;
+  --color-primary: #4453ff;
+  --color-primary-dark: #2f3acc;
+  --color-primary-soft: #eaebff;
+  --color-success: #1fae6b;
+  --color-success-soft: #e3f7ee;
+  --color-danger: #e8483c;
+  --color-danger-soft: #fdeae8;
+  --color-border: #e3e4ee;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Radii & shadow */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(20, 22, 43, 0.06);
+  --shadow-md: 0 10px 30px rgba(20, 22, 43, 0.08);
+
+  /* Layout */
+  --content-max-width: 760px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Respect users who have asked their OS to minimize motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus everywhere, styled instead of suppressed */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
